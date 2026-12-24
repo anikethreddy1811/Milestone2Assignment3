@@ -11,7 +11,7 @@ const nextButton : Element = document.querySelector("#next-button")!
 const result : Element = document.querySelector("#result")!
 
 
-const questions = [
+const questionsList = [
     {
         question: "1. When is christmas?",
         option1: "Jan 18",
@@ -62,7 +62,12 @@ const questions = [
 ]
 
 function setQuestion(questionNumber: number) : void {
-    const currQuestion = questions[questionNumber]
+    if(questionNumber > 4 || questionNumber < 0){
+        console.log("Invalid Range")
+        return;
+    }
+
+    const currQuestion = questionsList[questionNumber]
 
     questionTag.textContent = currQuestion.question
 
@@ -76,7 +81,7 @@ function onClickOption(e: Event): void{
     const target = e.target as HTMLElement
     const selectedOption = target.id
 
-    const currQuestion = questions[currQuestionNumber]
+    const currQuestion = questionsList[currQuestionNumber]
 
     if(selectedOption === currQuestion.correct){
         result.textContent = "Correct Answer!"

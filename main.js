@@ -7,7 +7,7 @@ const option4Button = document.querySelector("#option4");
 const prevButton = document.querySelector("#prev-button");
 const nextButton = document.querySelector("#next-button");
 const result = document.querySelector("#result");
-const questions = [
+const questionsList = [
     {
         question: "1. When is christmas?",
         option1: "Jan 18",
@@ -50,7 +50,11 @@ const questions = [
     },
 ];
 function setQuestion(questionNumber) {
-    const currQuestion = questions[questionNumber];
+    if (questionNumber > 4 || questionNumber < 0) {
+        console.log("Invalid Range");
+        return;
+    }
+    const currQuestion = questionsList[questionNumber];
     questionTag.textContent = currQuestion.question;
     option1Button.textContent = currQuestion.option1;
     option2Button.textContent = currQuestion.option2;
@@ -60,7 +64,7 @@ function setQuestion(questionNumber) {
 function onClickOption(e) {
     const target = e.target;
     const selectedOption = target.id;
-    const currQuestion = questions[currQuestionNumber];
+    const currQuestion = questionsList[currQuestionNumber];
     if (selectedOption === currQuestion.correct) {
         result.textContent = "Correct Answer!";
     }
